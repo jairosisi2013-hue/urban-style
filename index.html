@@ -1,0 +1,1192 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Urban Style — Ropa Urbana & Calzado Deportivo</title>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { inter: ['Inter', 'sans-serif'] },
+          colors: {
+            brand: {
+              50:  '#fdf2f8',
+              100: '#fce7f3',
+              500: '#ec4899',
+              600: '#db2777',
+              700: '#be185d',
+              900: '#831843',
+            },
+            dark: {
+              800: '#1a1a2e',
+              900: '#0f0f1a',
+            }
+          },
+          keyframes: {
+            fadeInDown: {
+              '0%':   { opacity: '0', transform: 'translateY(-20px)' },
+              '100%': { opacity: '1', transform: 'translateY(0)' },
+            },
+            fadeInUp: {
+              '0%':   { opacity: '0', transform: 'translateY(30px)' },
+              '100%': { opacity: '1', transform: 'translateY(0)' },
+            },
+            slideIn: {
+              '0%':   { opacity: '0', transform: 'translateX(60px)' },
+              '100%': { opacity: '1', transform: 'translateX(0)' },
+            },
+            pulse2: {
+              '0%, 100%': { transform: 'scale(1)' },
+              '50%':       { transform: 'scale(1.08)' },
+            },
+            toastIn: {
+              '0%':   { opacity: '0', transform: 'translateY(20px) scale(0.95)' },
+              '100%': { opacity: '1', transform: 'translateY(0) scale(1)' },
+            },
+          },
+          animation: {
+            fadeInDown: 'fadeInDown 0.7s ease both',
+            fadeInUp:   'fadeInUp 0.8s ease both',
+            slideIn:    'slideIn 0.6s ease both',
+            pulse2:     'pulse2 2s ease-in-out infinite',
+            toastIn:    'toastIn 0.4s ease both',
+          },
+        }
+      }
+    }
+  </script>
+
+  <style>
+    * { font-family: 'Inter', sans-serif; }
+
+    /* ── Scrollbar ── */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: #0f0f1a; }
+    ::-webkit-scrollbar-thumb { background: #db2777; border-radius: 3px; }
+
+    /* ── Navbar glass ── */
+    .navbar-glass {
+      background: rgba(15, 15, 26, 0.85);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(236, 72, 153, 0.15);
+    }
+
+    /* ── Hero ── */
+    .hero-bg {
+      background-image:
+        linear-gradient(135deg, rgba(15,15,26,0.82) 0%, rgba(131,24,67,0.55) 60%, rgba(15,15,26,0.75) 100%),
+        url('https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=1600&auto=format&fit=crop&q=80');
+      background-size: cover;
+      background-position: center 40%;
+    }
+
+    /* ── Product card hover ── */
+    .product-card { transition: transform 0.35s ease, box-shadow 0.35s ease; }
+    .product-card:hover { transform: translateY(-6px); box-shadow: 0 24px 48px rgba(219,39,119,0.25); }
+    .product-card:hover .card-img { transform: scale(1.07); }
+    .card-img { transition: transform 0.45s ease; }
+
+    /* ── Filter button active ── */
+    .filter-btn.active {
+      background: linear-gradient(135deg, #db2777, #ec4899);
+      color: #fff;
+      border-color: transparent;
+    }
+
+    /* ── Gradient text ── */
+    .gradient-text {
+      background: linear-gradient(135deg, #ec4899, #f97316);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* ── Toast notification ── */
+    #toast {
+      transition: opacity 0.4s ease;
+    }
+
+    /* ── Testimonial card ── */
+    .testimonial-card {
+      background: linear-gradient(135deg, rgba(26,26,46,0.9), rgba(15,15,26,0.95));
+      border: 1px solid rgba(236,72,153,0.2);
+    }
+
+    /* ── Cart sidebar ── */
+    #cart-sidebar {
+      transition: transform 0.4s cubic-bezier(0.4,0,0.2,1);
+    }
+    #cart-sidebar.open { transform: translateX(0); }
+
+    /* ── Badge bounce ── */
+    @keyframes badgeBounce {
+      0%,100% { transform: scale(1); }
+      30%      { transform: scale(1.4); }
+      60%      { transform: scale(0.9); }
+    }
+    .badge-bounce { animation: badgeBounce 0.5s ease; }
+
+    /* ── Section divider ── */
+    .section-divider {
+      height: 2px;
+      background: linear-gradient(90deg, transparent, #db2777, transparent);
+    }
+  </style>
+</head>
+<body class="bg-dark-900 text-gray-100 antialiased">
+
+<!-- ════════════════════════════════════════
+     TOAST NOTIFICATION
+════════════════════════════════════════ -->
+<div id="toast"
+     class="fixed bottom-6 right-6 z-[200] hidden animate-toastIn">
+  <div class="flex items-center gap-3 bg-gradient-to-r from-pink-600 to-pink-500
+              text-white px-5 py-3.5 rounded-2xl shadow-2xl shadow-pink-900/50
+              border border-pink-400/30 min-w-[260px]">
+    <span class="text-xl">🛒</span>
+    <div>
+      <p class="font-semibold text-sm" id="toast-title">Producto añadido</p>
+      <p class="text-xs text-pink-200" id="toast-msg">Se agregó al carrito correctamente</p>
+    </div>
+    <button onclick="hideToast()" class="ml-auto text-pink-200 hover:text-white transition-colors">✕</button>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════
+     CART OVERLAY
+════════════════════════════════════════ -->
+<div id="cart-overlay"
+     class="fixed inset-0 bg-black/60 backdrop-blur-sm z-[90] hidden"
+     onclick="toggleCart()"></div>
+
+<!-- ════════════════════════════════════════
+     CART SIDEBAR
+════════════════════════════════════════ -->
+<aside id="cart-sidebar"
+       class="fixed top-0 right-0 h-full w-full sm:w-96 bg-dark-800 z-[100]
+              translate-x-full flex flex-col shadow-2xl">
+  <!-- Header -->
+  <div class="flex items-center justify-between p-5
+              border-b border-pink-800/30 bg-dark-900">
+    <h2 class="text-lg font-bold flex items-center gap-2">
+      <span class="text-pink-500">🛒</span> Mi Carrito
+    </h2>
+    <button onclick="toggleCart()"
+            class="text-gray-400 hover:text-white transition-colors text-xl">✕</button>
+  </div>
+
+  <!-- Items -->
+  <div id="cart-items" class="flex-1 overflow-y-auto p-5 space-y-4">
+    <div id="cart-empty" class="flex flex-col items-center justify-center h-full text-gray-500 gap-3">
+      <span class="text-5xl">🛍️</span>
+      <p class="text-sm">Tu carrito está vacío</p>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <div class="p-5 border-t border-pink-800/30 bg-dark-900 space-y-3">
+    <div class="flex justify-between text-sm text-gray-400">
+      <span>Subtotal</span>
+      <span id="cart-subtotal" class="text-white font-semibold">$0.00</span>
+    </div>
+    <div class="flex justify-between text-sm text-gray-400">
+      <span>Envío</span>
+      <span class="text-green-400 font-medium">Gratis</span>
+    </div>
+    <div class="section-divider"></div>
+    <div class="flex justify-between font-bold text-lg">
+      <span>Total</span>
+      <span id="cart-total" class="gradient-text">$0.00</span>
+    </div>
+    <button onclick="checkout()"
+            class="w-full py-3 rounded-xl font-bold text-white
+                   bg-gradient-to-r from-pink-600 to-pink-500
+                   hover:from-pink-500 hover:to-orange-500
+                   transition-all duration-300 shadow-lg shadow-pink-900/40
+                   active:scale-95">
+      Finalizar Compra →
+    </button>
+    <button onclick="clearCart()"
+            class="w-full py-2 rounded-xl text-sm text-gray-500
+                   hover:text-red-400 transition-colors">
+      Vaciar carrito
+    </button>
+  </div>
+</aside>
+
+<!-- ════════════════════════════════════════
+     NAVBAR
+════════════════════════════════════════ -->
+<nav class="navbar-glass fixed top-0 left-0 right-0 z-50 animate-fadeInDown">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex items-center justify-between h-16 gap-4">
+
+      <!-- Logo -->
+      <a href="#" class="flex items-center gap-2 shrink-0">
+        <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-pink-500 to-orange-500
+                    flex items-center justify-center font-black text-white text-sm">U</div>
+        <span class="font-black text-xl tracking-tight">
+          Urban<span class="gradient-text">Style</span>
+        </span>
+      </a>
+
+      <!-- Nav links (desktop) -->
+      <div class="hidden md:flex items-center gap-6 text-sm font-medium text-gray-300">
+        <a href="#catalogo" class="hover:text-pink-400 transition-colors">Catálogo</a>
+        <a href="#testimonios" class="hover:text-pink-400 transition-colors">Testimonios</a>
+        <a href="#" class="hover:text-pink-400 transition-colors">Nosotros</a>
+        <a href="#" class="hover:text-pink-400 transition-colors">Contacto</a>
+      </div>
+
+      <!-- Search + Cart -->
+      <div class="flex items-center gap-3">
+        <!-- Search bar -->
+        <div class="relative hidden sm:block">
+          <input id="search-input" type="text" placeholder="Buscar productos..."
+                 oninput="searchProducts(this.value)"
+                 class="bg-white/5 border border-white/10 rounded-full
+                        pl-9 pr-4 py-1.5 text-sm text-gray-200 placeholder-gray-500
+                        focus:outline-none focus:border-pink-500 focus:bg-white/10
+                        transition-all w-44 focus:w-56" />
+          <svg class="absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-gray-500"
+               fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+          </svg>
+        </div>
+
+        <!-- Cart button -->
+        <button onclick="toggleCart()"
+                class="relative p-2 rounded-full hover:bg-white/10 transition-colors group">
+          <svg class="w-6 h-6 text-gray-300 group-hover:text-pink-400 transition-colors"
+               fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/>
+          </svg>
+          <span id="cart-badge"
+                class="absolute -top-1 -right-1 bg-gradient-to-r from-pink-600 to-pink-500
+                       text-white text-[10px] font-bold w-5 h-5 rounded-full
+                       flex items-center justify-center hidden">0</span>
+        </button>
+
+        <!-- Mobile menu btn -->
+        <button onclick="toggleMobileMenu()"
+                class="md:hidden p-2 rounded-full hover:bg-white/10 transition-colors">
+          <svg id="menu-icon" class="w-5 h-5 text-gray-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile menu -->
+    <div id="mobile-menu" class="hidden md:hidden pb-4 space-y-1">
+      <a href="#catalogo" onclick="toggleMobileMenu()"
+         class="block px-4 py-2 text-sm text-gray-300 hover:text-pink-400 hover:bg-white/5 rounded-lg transition-colors">Catálogo</a>
+      <a href="#testimonios" onclick="toggleMobileMenu()"
+         class="block px-4 py-2 text-sm text-gray-300 hover:text-pink-400 hover:bg-white/5 rounded-lg transition-colors">Testimonios</a>
+      <a href="#" class="block px-4 py-2 text-sm text-gray-300 hover:text-pink-400 hover:bg-white/5 rounded-lg transition-colors">Nosotros</a>
+      <a href="#" class="block px-4 py-2 text-sm text-gray-300 hover:text-pink-400 hover:bg-white/5 rounded-lg transition-colors">Contacto</a>
+      <!-- Mobile search -->
+      <div class="px-4 pt-2">
+        <input type="text" placeholder="Buscar productos..."
+               oninput="searchProducts(this.value)"
+               class="w-full bg-white/5 border border-white/10 rounded-full
+                      px-4 py-2 text-sm text-gray-200 placeholder-gray-500
+                      focus:outline-none focus:border-pink-500 transition-all" />
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- ════════════════════════════════════════
+     HERO BANNER
+════════════════════════════════════════ -->
+<section class="hero-bg min-h-screen flex items-center justify-center relative overflow-hidden">
+
+  <!-- Floating shapes -->
+  <div class="absolute top-20 left-10 w-72 h-72 bg-pink-600/10 rounded-full blur-3xl animate-pulse2"></div>
+  <div class="absolute bottom-20 right-10 w-96 h-96 bg-orange-500/8 rounded-full blur-3xl animate-pulse2"
+       style="animation-delay:1s"></div>
+
+  <div class="relative z-10 text-center px-6 max-w-4xl mx-auto animate-fadeInUp">
+
+    <!-- Badge -->
+    <div class="inline-flex items-center gap-2 bg-pink-600/20 border border-pink-500/30
+                rounded-full px-4 py-1.5 text-sm font-medium text-pink-300 mb-6">
+      <span class="w-2 h-2 bg-pink-400 rounded-full animate-pulse"></span>
+      Nueva Colección 2025
+    </div>
+
+    <h1 class="text-5xl sm:text-6xl md:text-7xl font-black leading-tight mb-4">
+      Viste con<br/>
+      <span class="gradient-text">Actitud Urbana</span>
+    </h1>
+
+    <p class="text-gray-300 text-lg sm:text-xl max-w-xl mx-auto mb-8 leading-relaxed">
+      Ropa y calzado deportivo para quienes marcan tendencia.
+      Estilo auténtico, calidad premium.
+    </p>
+
+    <!-- Discount badge -->
+    <div class="inline-flex items-center gap-3 bg-gradient-to-r from-orange-500/20 to-pink-600/20
+                border border-orange-500/30 rounded-2xl px-6 py-3 mb-8">
+      <span class="text-3xl font-black text-orange-400">20% OFF</span>
+      <div class="text-left">
+        <p class="text-xs text-gray-400 leading-none">en toda la</p>
+        <p class="text-sm font-bold text-white">Colección Nueva</p>
+      </div>
+    </div>
+
+    <!-- CTA buttons -->
+    <div class="flex flex-col sm:flex-row gap-4 justify-center">
+      <a href="#catalogo"
+         class="inline-flex items-center justify-center gap-2
+                bg-gradient-to-r from-pink-600 to-pink-500
+                hover:from-pink-500 hover:to-orange-500
+                text-white font-bold px-8 py-4 rounded-2xl
+                transition-all duration-300 shadow-xl shadow-pink-900/50
+                hover:shadow-pink-500/30 hover:-translate-y-1 active:scale-95">
+        Comprar Colección
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+        </svg>
+      </a>
+      <a href="#catalogo"
+         class="inline-flex items-center justify-center gap-2
+                bg-white/10 hover:bg-white/20 border border-white/20
+                text-white font-semibold px-8 py-4 rounded-2xl
+                transition-all duration-300 hover:-translate-y-1 active:scale-95">
+        Ver Catálogo
+      </a>
+    </div>
+
+    <!-- Stats -->
+    <div class="flex justify-center gap-8 sm:gap-12 mt-14 pt-8
+                border-t border-white/10">
+      <div class="text-center">
+        <p class="text-2xl font-black gradient-text">+5K</p>
+        <p class="text-xs text-gray-500 mt-0.5">Clientes</p>
+      </div>
+      <div class="text-center">
+        <p class="text-2xl font-black gradient-text">+200</p>
+        <p class="text-xs text-gray-500 mt-0.5">Productos</p>
+      </div>
+      <div class="text-center">
+        <p class="text-2xl font-black gradient-text">4.9★</p>
+        <p class="text-xs text-gray-500 mt-0.5">Valoración</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scroll indicator -->
+  <div class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-1 text-gray-500">
+    <span class="text-xs tracking-widest uppercase">Scroll</span>
+    <div class="w-px h-8 bg-gradient-to-b from-gray-500 to-transparent"></div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════
+     BRANDS / PARTNERS
+════════════════════════════════════════ -->
+<section class="bg-dark-800 py-8 border-y border-white/5">
+  <div class="max-w-5xl mx-auto px-6">
+    <p class="text-center text-xs text-gray-600 uppercase tracking-widest mb-6">Marcas que trabajamos</p>
+    <div class="flex flex-wrap justify-center items-center gap-8 sm:gap-12">
+      <span class="text-gray-600 font-black text-xl tracking-tight hover:text-gray-400 transition-colors cursor-default">NIKE</span>
+      <span class="text-gray-600 font-black text-xl tracking-tight hover:text-gray-400 transition-colors cursor-default">ADIDAS</span>
+      <span class="text-gray-600 font-black text-xl tracking-tight hover:text-gray-400 transition-colors cursor-default">PUMA</span>
+      <span class="text-gray-600 font-black text-xl tracking-tight hover:text-gray-400 transition-colors cursor-default">VANS</span>
+      <span class="text-gray-600 font-black text-xl tracking-tight hover:text-gray-400 transition-colors cursor-default">NEW BALANCE</span>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════
+     CATALOG SECTION
+════════════════════════════════════════ -->
+<section id="catalogo" class="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+
+  <!-- Section header -->
+  <div class="text-center mb-12 animate-fadeInUp">
+    <p class="text-pink-500 font-semibold text-sm uppercase tracking-widest mb-2">Nuestros Productos</p>
+    <h2 class="text-4xl sm:text-5xl font-black mb-4">
+      Catálogo <span class="gradient-text">Destacado</span>
+    </h2>
+    <p class="text-gray-400 max-w-xl mx-auto">
+      Explora nuestra selección de ropa urbana y calzado deportivo de alta calidad.
+      Diseños exclusivos para cada estilo de vida.
+    </p>
+  </div>
+
+  <!-- Filter buttons -->
+  <div class="flex flex-wrap justify-center gap-3 mb-10">
+    <button class="filter-btn active px-6 py-2.5 rounded-full border border-white/20
+                   text-sm font-semibold transition-all duration-300
+                   hover:border-pink-500 hover:text-pink-400"
+            data-filter="all" onclick="filterProducts('all', this)">
+      ✦ Todo
+    </button>
+    <button class="filter-btn px-6 py-2.5 rounded-full border border-white/20
+                   text-sm font-semibold text-gray-300 transition-all duration-300
+                   hover:border-pink-500 hover:text-pink-400"
+            data-filter="calzado" onclick="filterProducts('calzado', this)">
+      👟 Calzado
+    </button>
+    <button class="filter-btn px-6 py-2.5 rounded-full border border-white/20
+                   text-sm font-semibold text-gray-300 transition-all duration-300
+                   hover:border-pink-500 hover:text-pink-400"
+            data-filter="ropa" onclick="filterProducts('ropa', this)">
+      👕 Ropa
+    </button>
+  </div>
+
+  <!-- No results message -->
+  <div id="no-results" class="hidden text-center py-16 text-gray-500">
+    <p class="text-4xl mb-3">🔍</p>
+    <p class="text-lg font-semibold">Sin resultados</p>
+    <p class="text-sm mt-1">Intenta con otro término de búsqueda.</p>
+  </div>
+
+  <!-- Products grid -->
+  <div id="products-grid"
+       class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════
+     PROMO BANNER
+════════════════════════════════════════ -->
+<section class="py-16 px-4 sm:px-6">
+  <div class="max-w-5xl mx-auto">
+    <div class="relative overflow-hidden rounded-3xl
+                bg-gradient-to-r from-pink-900/60 via-pink-700/40 to-orange-900/60
+                border border-pink-500/20 p-10 sm:p-14 text-center">
+      <div class="absolute inset-0 opacity-10"
+           style="background-image: url('https://images.unsplash.com/photo-1556906781-9a412961a28b?w=1200&auto=format&fit=crop&q=60');
+                  background-size: cover; background-position: center;"></div>
+      <div class="relative z-10">
+        <p class="text-pink-300 font-semibold text-sm uppercase tracking-widest mb-3">Oferta Limitada</p>
+        <h3 class="text-4xl sm:text-5xl font-black mb-4">
+          Envío <span class="gradient-text">GRATIS</span>
+        </h3>
+        <p class="text-gray-300 mb-8 max-w-md mx-auto">
+          En todos los pedidos mayores a $80.000. Válido por tiempo limitado. ¡No te lo pierdas!
+        </p>
+        <a href="#catalogo"
+           class="inline-flex items-center gap-2 bg-white text-pink-700 font-bold
+                  px-8 py-3.5 rounded-2xl hover:bg-pink-50 transition-all
+                  hover:-translate-y-1 shadow-xl active:scale-95">
+          Aprovechar Oferta →
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════
+     TESTIMONIALS
+════════════════════════════════════════ -->
+<section id="testimonios" class="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+
+  <div class="text-center mb-12">
+    <p class="text-pink-500 font-semibold text-sm uppercase tracking-widest mb-2">Opiniones</p>
+    <h2 class="text-4xl sm:text-5xl font-black mb-4">
+      Lo que dicen <span class="gradient-text">nuestros clientes</span>
+    </h2>
+    <p class="text-gray-400 max-w-xl mx-auto">
+      Miles de clientes confían en Urban Style para su estilo diario.
+    </p>
+  </div>
+
+  <!-- Carousel wrapper -->
+  <div class="relative">
+    <div id="testimonial-track" class="overflow-hidden">
+      <div id="testimonial-slides"
+           class="flex transition-transform duration-500 ease-in-out gap-6">
+      </div>
+    </div>
+
+    <!-- Arrows -->
+    <button onclick="prevTestimonial()"
+            class="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-4 sm:-translate-x-6
+                   w-10 h-10 rounded-full bg-dark-800 border border-white/10
+                   flex items-center justify-center text-gray-400
+                   hover:border-pink-500 hover:text-pink-400 transition-all z-10 shadow-lg">
+      ‹
+    </button>
+    <button onclick="nextTestimonial()"
+            class="absolute right-0 top-1/2 -translate-y-1/2 translate-x-4 sm:translate-x-6
+                   w-10 h-10 rounded-full bg-dark-800 border border-white/10
+                   flex items-center justify-center text-gray-400
+                   hover:border-pink-500 hover:text-pink-400 transition-all z-10 shadow-lg">
+      ›
+    </button>
+
+    <!-- Dots -->
+    <div id="testimonial-dots" class="flex justify-center gap-2 mt-8"></div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════
+     FEATURES
+════════════════════════════════════════ -->
+<section class="py-16 px-4 sm:px-6 bg-dark-800 border-y border-white/5">
+  <div class="max-w-5xl mx-auto grid grid-cols-2 sm:grid-cols-4 gap-8 text-center">
+    <div class="space-y-2">
+      <div class="text-3xl">🚀</div>
+      <p class="font-bold text-sm">Envío Rápido</p>
+      <p class="text-xs text-gray-500">Entrega en 24-48h</p>
+    </div>
+    <div class="space-y-2">
+      <div class="text-3xl">🔒</div>
+      <p class="font-bold text-sm">Pago Seguro</p>
+      <p class="text-xs text-gray-500">Encriptación SSL</p>
+    </div>
+    <div class="space-y-2">
+      <div class="text-3xl">↩️</div>
+      <p class="font-bold text-sm">Devoluciones</p>
+      <p class="text-xs text-gray-500">30 días gratis</p>
+    </div>
+    <div class="space-y-2">
+      <div class="text-3xl">💬</div>
+      <p class="font-bold text-sm">Soporte 24/7</p>
+      <p class="text-xs text-gray-500">Siempre disponible</p>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════
+     FOOTER
+════════════════════════════════════════ -->
+<footer class="bg-dark-900 border-t border-white/5 pt-14 pb-8 px-4 sm:px-6 lg:px-8">
+  <div class="max-w-7xl mx-auto">
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 mb-12">
+
+      <!-- Brand -->
+      <div class="lg:col-span-1">
+        <div class="flex items-center gap-2 mb-4">
+          <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-pink-500 to-orange-500
+                      flex items-center justify-center font-black text-white text-sm">U</div>
+          <span class="font-black text-xl">Urban<span class="gradient-text">Style</span></span>
+        </div>
+        <p class="text-gray-500 text-sm leading-relaxed mb-4">
+          Tu destino de moda urbana. Calidad, estilo y actitud en cada prenda.
+        </p>
+        <div class="flex gap-3">
+          <a href="#" class="w-8 h-8 rounded-full bg-white/5 border border-white/10
+                             flex items-center justify-center text-gray-500
+                             hover:border-pink-500 hover:text-pink-400 transition-all text-xs">f</a>
+          <a href="#" class="w-8 h-8 rounded-full bg-white/5 border border-white/10
+                             flex items-center justify-center text-gray-500
+                             hover:border-pink-500 hover:text-pink-400 transition-all text-xs">ig</a>
+          <a href="#" class="w-8 h-8 rounded-full bg-white/5 border border-white/10
+                             flex items-center justify-center text-gray-500
+                             hover:border-pink-500 hover:text-pink-400 transition-all text-xs">tw</a>
+        </div>
+      </div>
+
+      <!-- Links -->
+      <div>
+        <h4 class="font-bold text-sm mb-4 text-white">Tienda</h4>
+        <ul class="space-y-2 text-sm text-gray-500">
+          <li><a href="#" class="hover:text-pink-400 transition-colors">Novedades</a></li>
+          <li><a href="#" class="hover:text-pink-400 transition-colors">Calzado</a></li>
+          <li><a href="#" class="hover:text-pink-400 transition-colors">Ropa</a></li>
+          <li><a href="#" class="hover:text-pink-400 transition-colors">Ofertas</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4 class="font-bold text-sm mb-4 text-white">Ayuda</h4>
+        <ul class="space-y-2 text-sm text-gray-500">
+          <li><a href="#" class="hover:text-pink-400 transition-colors">Guía de tallas</a></li>
+          <li><a href="#" class="hover:text-pink-400 transition-colors">Envíos</a></li>
+          <li><a href="#" class="hover:text-pink-400 transition-colors">Devoluciones</a></li>
+          <li><a href="#" class="hover:text-pink-400 transition-colors">Contacto</a></li>
+        </ul>
+      </div>
+
+      <!-- Newsletter -->
+      <div>
+        <h4 class="font-bold text-sm mb-4 text-white">Newsletter</h4>
+        <p class="text-gray-500 text-sm mb-3">Recibe las últimas novedades y ofertas exclusivas.</p>
+        <form onsubmit="subscribeNewsletter(event)" class="flex gap-2">
+          <input type="email" placeholder="tu@email.com"
+                 class="flex-1 bg-white/5 border border-white/10 rounded-xl px-3 py-2
+                        text-sm text-gray-200 placeholder-gray-600
+                        focus:outline-none focus:border-pink-500 transition-all" />
+          <button type="submit"
+                  class="bg-gradient-to-r from-pink-600 to-pink-500 text-white
+                         px-4 py-2 rounded-xl text-sm font-semibold
+                         hover:from-pink-500 hover:to-orange-500 transition-all">
+            →
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <div class="section-divider mb-6"></div>
+    <div class="flex flex-col sm:flex-row justify-between items-center gap-3 text-xs text-gray-600">
+      <p>© 2025 Urban Style. Todos los derechos reservados.</p>
+      <div class="flex gap-4">
+        <a href="#" class="hover:text-gray-400 transition-colors">Privacidad</a>
+        <a href="#" class="hover:text-gray-400 transition-colors">Términos</a>
+        <a href="#" class="hover:text-gray-400 transition-colors">Cookies</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ════════════════════════════════════════
+     JAVASCRIPT
+════════════════════════════════════════ -->
+<script>
+/* ─── DATA ─────────────────────────────── */
+const products = [
+  {
+    id: 1, category: 'calzado',
+    name: 'Air Boost Pro',
+    price: 149900,
+    badge: 'Nuevo',
+    badgeColor: 'bg-pink-600',
+    img: 'https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600&auto=format&fit=crop&q=80',
+    rating: 4.9, reviews: 128,
+  },
+  {
+    id: 2, category: 'calzado',
+    name: 'Urban Runner X',
+    price: 129900,
+    badge: '-20%',
+    badgeColor: 'bg-orange-500',
+    img: 'https://images.unsplash.com/photo-1608231387042-66d1773070a5?w=600&auto=format&fit=crop&q=80',
+    rating: 4.7, reviews: 94,
+  },
+  {
+    id: 3, category: 'calzado',
+    name: 'Street Classic Low',
+    price: 99900,
+    badge: 'Popular',
+    badgeColor: 'bg-violet-600',
+    img: 'https://images.unsplash.com/photo-1600185365483-26d7a4cc7519?w=600&auto=format&fit=crop&q=80',
+    rating: 4.8, reviews: 211,
+  },
+  {
+    id: 4, category: 'ropa',
+    name: 'Hoodie Oversized',
+    price: 79900,
+    badge: 'Trending',
+    badgeColor: 'bg-pink-600',
+    img: 'https://images.unsplash.com/photo-1556821840-3a63f15732ce?w=600&auto=format&fit=crop&q=80',
+    rating: 4.9, reviews: 176,
+  },
+  {
+    id: 5, category: 'ropa',
+    name: 'Cargo Jogger Urban',
+    price: 69900,
+    badge: '-20%',
+    badgeColor: 'bg-orange-500',
+    img: 'https://images.unsplash.com/photo-1624378439575-d8705ad7ae80?w=600&auto=format&fit=crop&q=80',
+    rating: 4.6, reviews: 83,
+  },
+  {
+    id: 6, category: 'ropa',
+    name: 'Camiseta Graphic Tee',
+    price: 44900,
+    badge: 'Nuevo',
+    badgeColor: 'bg-teal-600',
+    img: 'https://images.unsplash.com/photo-1503341504253-dff4815485f1?w=600&auto=format&fit=crop&q=80',
+    rating: 4.7, reviews: 142,
+  },
+  {
+    id: 7, category: 'calzado',
+    name: 'Slide Sport Luxe',
+    price: 59900,
+    badge: 'Oferta',
+    badgeColor: 'bg-orange-500',
+    img: 'https://images.unsplash.com/photo-1603808033192-082d6919d3e1?w=600&auto=format&fit=crop&q=80',
+    rating: 4.5, reviews: 67,
+  },
+  {
+    id: 8, category: 'ropa',
+    name: 'Chaqueta Bomber',
+    price: 119900,
+    badge: 'Premium',
+    badgeColor: 'bg-yellow-600',
+    img: 'https://images.unsplash.com/photo-1591047139829-d91aecb6caea?w=600&auto=format&fit=crop&q=80',
+    rating: 4.8, reviews: 95,
+  },
+  {
+    id: 9, category: 'calzado',
+    name: 'High Top Canvas',
+    price: 89900,
+    badge: 'Clásico',
+    badgeColor: 'bg-blue-600',
+    img: 'https://images.unsplash.com/photo-1463100099107-aa0980c362e6?w=600&auto=format&fit=crop&q=80',
+    rating: 4.7, reviews: 158,
+  },
+];
+
+const testimonials = [
+  {
+    name: 'Valentina Ríos',
+    role: 'Influencer de Moda',
+    avatar: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&auto=format&fit=crop&q=80',
+    text: 'Urban Style cambió completamente mi forma de vestir. La calidad de las prendas es increíble y el envío llegó en tiempo récord. ¡100% recomendado!',
+    rating: 5,
+  },
+  {
+    name: 'Mateo González',
+    role: 'Atleta Urbano',
+    avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&auto=format&fit=crop&q=80',
+    text: 'Los Air Boost Pro son simplemente los mejores sneakers que he tenido. Comodidad, estilo y durabilidad en un solo par. No volvería a comprar en otro lado.',
+    rating: 5,
+  },
+  {
+    name: 'Camila Torres',
+    role: 'Diseñadora Gráfica',
+    avatar: 'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=100&auto=format&fit=crop&q=80',
+    text: 'Me encanta la estética de Urban Style. Cada prenda tiene un diseño único y auténtico. El hoodie oversized es mi favorito, lo uso todo el tiempo.',
+    rating: 5,
+  },
+  {
+    name: 'Sebastián Mora',
+    role: 'Skater Profesional',
+    avatar: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=100&auto=format&fit=crop&q=80',
+    text: 'Calidad top, precios justos y atención al cliente excelente. Tuve un problema con mi talla y lo resolvieron en minutos. Son los mejores.',
+    rating: 5,
+  },
+  {
+    name: 'Luciana Vargas',
+    role: 'Estudiante de Moda',
+    avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100&auto=format&fit=crop&q=80',
+    text: 'Compré la Chaqueta Bomber y quedé enamorada. El material es premium, los acabados perfectos. Urban Style es definitivamente una marca de lujo accesible.',
+    rating: 5,
+  },
+];
+
+/* ─── STATE ─────────────────────────────── */
+let cart = [];
+let currentFilter = 'all';
+let currentSearch = '';
+let testimonialIndex = 0;
+let testimonialTimer = null;
+
+/* ─── FORMAT CURRENCY ───────────────────── */
+function formatCurrency(amount) {
+  return new Intl.NumberFormat('es-CO', {
+    style: 'currency', currency: 'COP',
+    minimumFractionDigits: 0, maximumFractionDigits: 0,
+  }).format(amount);
+}
+
+/* ─── RENDER STARS ──────────────────────── */
+function renderStars(rating) {
+  return Array.from({length: 5}, (_, i) =>
+    `<span class="${i < Math.floor(rating) ? 'text-yellow-400' : 'text-gray-700'}">★</span>`
+  ).join('');
+}
+
+/* ─── RENDER PRODUCTS ───────────────────── */
+function renderProducts() {
+  const grid = document.getElementById('products-grid');
+  const noResults = document.getElementById('no-results');
+
+  const filtered = products.filter(p => {
+    const matchCat = currentFilter === 'all' || p.category === currentFilter;
+    const matchSearch = p.name.toLowerCase().includes(currentSearch.toLowerCase());
+    return matchCat && matchSearch;
+  });
+
+  if (filtered.length === 0) {
+    grid.innerHTML = '';
+    noResults.classList.remove('hidden');
+    return;
+  }
+  noResults.classList.add('hidden');
+
+  grid.innerHTML = filtered.map(p => `
+    <div class="product-card bg-dark-800 rounded-2xl overflow-hidden
+                border border-white/5 hover:border-pink-500/30
+                flex flex-col group"
+         data-category="${p.category}" data-id="${p.id}">
+
+      <!-- Image -->
+      <div class="relative overflow-hidden aspect-square bg-gray-900">
+        <img src="${p.img}" alt="${p.name}"
+             class="card-img w-full h-full object-cover"
+             loading="lazy"
+             onerror="this.src='https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600&auto=format&fit=crop&q=80'" />
+
+        <!-- Badge -->
+        <span class="${p.badgeColor} text-white text-xs font-bold
+                     px-2.5 py-1 rounded-full absolute top-3 left-3 shadow-lg">
+          ${p.badge}
+        </span>
+
+        <!-- Wishlist -->
+        <button onclick="toggleWishlist(this)"
+                class="absolute top-3 right-3 w-8 h-8 rounded-full bg-black/40
+                       backdrop-blur-sm flex items-center justify-center
+                       text-gray-400 hover:text-pink-400 transition-all
+                       border border-white/10 hover:border-pink-500/50">
+          ♡
+        </button>
+
+        <!-- Quick view overlay -->
+        <div class="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100
+                    transition-opacity duration-300 flex items-center justify-center">
+          <span class="text-white text-xs font-semibold bg-white/20 backdrop-blur-sm
+                       px-4 py-2 rounded-full border border-white/30">
+            Vista rápida
+          </span>
+        </div>
+      </div>
+
+      <!-- Info -->
+      <div class="p-5 flex flex-col flex-1">
+        <p class="text-xs text-pink-400 font-medium uppercase tracking-wider mb-1 capitalize">
+          ${p.category}
+        </p>
+        <h3 class="font-bold text-base text-white mb-1 group-hover:text-pink-300
+                   transition-colors">${p.name}</h3>
+
+        <!-- Rating -->
+        <div class="flex items-center gap-1.5 mb-3">
+          <div class="flex text-sm">${renderStars(p.rating)}</div>
+          <span class="text-xs text-gray-500">(${p.reviews})</span>
+        </div>
+
+        <!-- Price + Cart -->
+        <div class="flex items-center justify-between mt-auto">
+          <div>
+            <p class="text-lg font-black text-white">${formatCurrency(p.price)}</p>
+            <p class="text-xs text-gray-600 line-through">
+              ${formatCurrency(Math.round(p.price * 1.25))}
+            </p>
+          </div>
+          <button onclick="addToCart(${p.id})"
+                  class="flex items-center gap-1.5 bg-gradient-to-r from-pink-600 to-pink-500
+                         hover:from-pink-500 hover:to-orange-500
+                         text-white text-sm font-semibold px-4 py-2.5 rounded-xl
+                         transition-all duration-300 shadow-lg shadow-pink-900/30
+                         hover:shadow-pink-500/30 hover:-translate-y-0.5 active:scale-95">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M12 6v6m0 0v6m0-6h6m-6 0H6"/>
+            </svg>
+            Añadir
+          </button>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+/* ─── FILTER ────────────────────────────── */
+function filterProducts(filter, btn) {
+  currentFilter = filter;
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderProducts();
+}
+
+/* ─── SEARCH ────────────────────────────── */
+function searchProducts(query) {
+  currentSearch = query;
+  renderProducts();
+  // Sync both search inputs
+  document.querySelectorAll('input[type="text"]').forEach(input => {
+    if (input.id !== 'search-input' && input !== document.activeElement) {
+      input.value = query;
+    }
+  });
+}
+
+/* ─── CART ──────────────────────────────── */
+function addToCart(productId) {
+  const product = products.find(p => p.id === productId);
+  if (!product) return;
+
+  const existing = cart.find(item => item.id === productId);
+  if (existing) {
+    existing.qty++;
+  } else {
+    cart.push({ ...product, qty: 1 });
+  }
+
+  updateCartUI();
+  showToast(product.name);
+}
+
+function removeFromCart(productId) {
+  cart = cart.filter(item => item.id !== productId);
+  updateCartUI();
+}
+
+function updateQty(productId, delta) {
+  const item = cart.find(i => i.id === productId);
+  if (!item) return;
+  item.qty += delta;
+  if (item.qty <= 0) removeFromCart(productId);
+  else updateCartUI();
+}
+
+function clearCart() {
+  cart = [];
+  updateCartUI();
+}
+
+function updateCartUI() {
+  const total = cart.reduce((sum, i) => sum + i.price * i.qty, 0);
+  const count = cart.reduce((sum, i) => sum + i.qty, 0);
+
+  // Badge
+  const badge = document.getElementById('cart-badge');
+  badge.textContent = count;
+  if (count > 0) {
+    badge.classList.remove('hidden');
+    badge.classList.add('badge-bounce');
+    setTimeout(() => badge.classList.remove('badge-bounce'), 500);
+  } else {
+    badge.classList.add('hidden');
+  }
+
+  // Totals
+  document.getElementById('cart-subtotal').textContent = formatCurrency(total);
+  document.getElementById('cart-total').textContent = formatCurrency(total);
+
+  // Items
+  const container = document.getElementById('cart-items');
+  const empty = document.getElementById('cart-empty');
+
+  if (cart.length === 0) {
+    empty.classList.remove('hidden');
+    container.querySelectorAll('.cart-item').forEach(el => el.remove());
+    return;
+  }
+
+  empty.classList.add('hidden');
+  container.querySelectorAll('.cart-item').forEach(el => el.remove());
+
+  cart.forEach(item => {
+    const div = document.createElement('div');
+    div.className = 'cart-item flex gap-3 bg-white/5 rounded-xl p-3 border border-white/5';
+    div.innerHTML = `
+      <img src="${item.img}" alt="${item.name}"
+           class="w-16 h-16 object-cover rounded-lg shrink-0" />
+      <div class="flex-1 min-w-0">
+        <p class="font-semibold text-sm text-white truncate">${item.name}</p>
+        <p class="text-xs text-pink-400 capitalize">${item.category}</p>
+        <p class="text-sm font-bold text-white mt-1">${formatCurrency(item.price)}</p>
+        <div class="flex items-center gap-2 mt-2">
+          <button onclick="updateQty(${item.id}, -1)"
+                  class="w-6 h-6 rounded-full bg-white/10 hover:bg-pink-600/30
+                         flex items-center justify-center text-xs transition-colors">−</button>
+          <span class="text-sm font-bold w-4 text-center">${item.qty}</span>
+          <button onclick="updateQty(${item.id}, 1)"
+                  class="w-6 h-6 rounded-full bg-white/10 hover:bg-pink-600/30
+                         flex items-center justify-center text-xs transition-colors">+</button>
+          <button onclick="removeFromCart(${item.id})"
+                  class="ml-auto text-gray-600 hover:text-red-400 transition-colors text-xs">✕</button>
+        </div>
+      </div>
+    `;
+    container.appendChild(div);
+  });
+}
+
+function toggleCart() {
+  const sidebar = document.getElementById('cart-sidebar');
+  const overlay = document.getElementById('cart-overlay');
+  const isOpen = sidebar.classList.contains('open');
+
+  if (isOpen) {
+    sidebar.classList.remove('open');
+    overlay.classList.add('hidden');
+    document.body.style.overflow = '';
+  } else {
+    sidebar.classList.add('open');
+    overlay.classList.remove('hidden');
+    document.body.style.overflow = 'hidden';
+  }
+}
+
+function checkout() {
+  if (cart.length === 0) {
+    showToast('Carrito vacío', 'Agrega productos antes de continuar');
+    return;
+  }
+  const total = cart.reduce((sum, i) => sum + i.price * i.qty, 0);
+  alert(`¡Gracias por tu compra! 🎉\n\nTotal: ${formatCurrency(total)}\nProductos: ${cart.reduce((s,i)=>s+i.qty,0)}\n\nTu pedido está siendo procesado.`);
+  clearCart();
+  toggleCart();
+}
+
+/* ─── TOAST ─────────────────────────────── */
+let toastTimer = null;
+function showToast(title, msg = 'Se agregó al carrito correctamente') {
+  const toast = document.getElementById('toast');
+  document.getElementById('toast-title').textContent = title;
+  document.getElementById('toast-msg').textContent = msg;
+  toast.classList.remove('hidden');
+  toast.style.opacity = '1';
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(hideToast, 3500);
+}
+
+function hideToast() {
+  const toast = document.getElementById('toast');
+  toast.style.opacity = '0';
+  setTimeout(() => toast.classList.add('hidden'), 400);
+}
+
+/* ─── WISHLIST ──────────────────────────── */
+function toggleWishlist(btn) {
+  const active = btn.textContent.trim() === '♥';
+  btn.textContent = active ? '♡' : '♥';
+  btn.classList.toggle('text-pink-500', !active);
+  btn.classList.toggle('text-gray-400', active);
+  if (!active) showToast('Guardado', 'Añadido a tu lista de deseos');
+}
+
+/* ─── TESTIMONIALS ──────────────────────── */
+function renderTestimonials() {
+  const slides = document.getElementById('testimonial-slides');
+  const dots = document.getElementById('testimonial-dots');
+
+  slides.innerHTML = testimonials.map((t, i) => `
+    <div class="testimonial-card rounded-2xl p-6 sm:p-8 shrink-0 w-full sm:w-[calc(50%-12px)] lg:w-[calc(33.333%-16px)]">
+      <div class="flex items-center gap-1 mb-4 text-yellow-400">
+        ${'★'.repeat(t.rating)}
+      </div>
+      <p class="text-gray-300 text-sm leading-relaxed mb-6 italic">
+        "${t.text}"
+      </p>
+      <div class="flex items-center gap-3">
+        <img src="${t.avatar}" alt="${t.name}"
+             class="w-10 h-10 rounded-full object-cover border-2 border-pink-500/30"
+             onerror="this.src='https://ui-avatars.com/api/?name=${encodeURIComponent(t.name)}&background=db2777&color=fff'" />
+        <div>
+          <p class="font-bold text-sm text-white">${t.name}</p>
+          <p class="text-xs text-gray-500">${t.role}</p>
+        </div>
+      </div>
+    </div>
+  `).join('');
+
+  dots.innerHTML = testimonials.map((_, i) => `
+    <button onclick="goToTestimonial(${i})"
+            class="testimonial-dot w-2 h-2 rounded-full transition-all duration-300
+                   ${i === 0 ? 'bg-pink-500 w-6' : 'bg-gray-700 hover:bg-gray-500'}">
+    </button>
+  `).join('');
+
+  updateTestimonialPosition();
+  startTestimonialTimer();
+}
+
+function getVisibleCount() {
+  if (window.innerWidth >= 1024) return 3;
+  if (window.innerWidth >= 640) return 2;
+  return 1;
+}
+
+function updateTestimonialPosition() {
+  const slides = document.getElementById('testimonial-slides');
+  const track = document.getElementById('testimonial-track');
+  const visible = getVisibleCount();
+  const gap = 24;
+  const cardWidth = (track.offsetWidth - gap * (visible - 1)) / visible;
+  const offset = testimonialIndex * (cardWidth + gap);
+  slides.style.transform = `translateX(-${offset}px)`;
+
+  // Update dots
+  document.querySelectorAll('.testimonial-dot').forEach((dot, i) => {
+    dot.className = `testimonial-dot rounded-full transition-all duration-300 ${
+      i === testimonialIndex ? 'bg-pink-500 w-6 h-2' : 'bg-gray-700 hover:bg-gray-500 w-2 h-2'
+    }`;
+  });
+}
+
+function nextTestimonial() {
+  const visible = getVisibleCount();
+  const max = testimonials.length - visible;
+  testimonialIndex = testimonialIndex >= max ? 0 : testimonialIndex + 1;
+  updateTestimonialPosition();
+  resetTestimonialTimer();
+}
+
+function prevTestimonial() {
+  const visible = getVisibleCount();
+  const max = testimonials.length - visible;
+  testimonialIndex = testimonialIndex <= 0 ? max : testimonialIndex - 1;
+  updateTestimonialPosition();
+  resetTestimonialTimer();
+}
+
+function goToTestimonial(i) {
+  testimonialIndex = i;
+  updateTestimonialPosition();
+  resetTestimonialTimer();
+}
+
+function startTestimonialTimer() {
+  testimonialTimer = setInterval(nextTestimonial, 5000);
+}
+
+function resetTestimonialTimer() {
+  clearInterval(testimonialTimer);
+  startTestimonialTimer();
+}
+
+/* ─── MOBILE MENU ───────────────────────── */
+function toggleMobileMenu() {
+  const menu = document.getElementById('mobile-menu');
+  menu.classList.toggle('hidden');
+}
+
+/* ─── NEWSLETTER ────────────────────────── */
+function subscribeNewsletter(e) {
+  e.preventDefault();
+  const input = e.target.querySelector('input');
+  if (input.value) {
+    showToast('¡Suscrito!', `Te enviaremos novedades a ${input.value}`);
+    input.value = '';
+  }
+}
+
+/* ─── SCROLL NAVBAR ─────────────────────── */
+window.addEventListener('scroll', () => {
+  const nav = document.querySelector('nav');
+  if (window.scrollY > 50) {
+    nav.style.background = 'rgba(15,15,26,0.97)';
+  } else {
+    nav.style.background = 'rgba(15,15,26,0.85)';
+  }
+});
+
+/* ─── RESIZE ────────────────────────────── */
+window.addEventListener('resize', () => {
+  updateTestimonialPosition();
+});
+
+/* ─── INIT ──────────────────────────────── */
+document.addEventListener('DOMContentLoaded', () => {
+  renderProducts();
+  renderTestimonials();
+});
+</script>
+</body>
+</html>
